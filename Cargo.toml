@@ -1,0 +1,22 @@
+[package]
+name = "scalarfx_db"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+repository = "https://github.com/openscalar/scalarfx_db"
+description = "Persistence for scalarfx: users, broker accounts and API keys (PostgreSQL or local SQLite)"
+
+[lib]
+name = "scalarfx_db"
+path = "src/lib.rs"
+
+[dependencies]
+anyhow = "1"
+rusqlite = { version = "0.44", features = ["bundled"] }
+tokio = { version = "1", features = ["rt", "macros"] }
+tokio-postgres = "0.7"
+tracing = "0.1"
+
+[lints.clippy]
+multiple_crate_versions = "allow"
